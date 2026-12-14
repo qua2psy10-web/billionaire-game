@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>億万長者 — 人間 vs 機械</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">🏙️</span>
+      <div>
+        <h1>億万長者</h1>
+        <p class="subtitle">HUMAN vs MACHINE</p>
+      </div>
+    </div>
+    <div id="turn-indicator"></div>
+    <div class="topbar-btns">
+      <button class="btn ghost" id="btn-rules">📖 遊び方</button>
+      <button class="btn ghost" id="btn-new">🔄 新ゲーム</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="board-wrap">
+      <div id="board"></div>
+    </div>
+
+    <aside id="sidebar">
+      <section class="player-panel" id="panel-0"></section>
+      <section class="player-panel" id="panel-1"></section>
+      <section id="log-panel">
+        <h3>📜 ログ</h3>
+        <div id="log-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="controls">
+    <div id="dice-area">
+      <div class="die" id="die-0">⚀</div>
+      <div class="die" id="die-1">⚀</div>
+      <div id="dice-sum"></div>
+    </div>
+    <div id="action-buttons">
+      <button class="btn primary big" id="btn-roll">🎲 サイコロを振る</button>
+      <button class="btn" id="btn-bail">🔓 保釈金を払う (¥5,000)</button>
+    </div>
+    <div id="status-text"></div>
+  </footer>
+</div>
+
+<div id="modal-layer" class="hidden">
+  <div id="modal-box">
+    <div id="modal-content"></div>
+    <div id="modal-actions"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
