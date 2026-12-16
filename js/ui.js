@@ -130,6 +130,51 @@ function renderSpace(i) {
   return div;
 }
 
+// ---- プレイヤーの資産計算 ----
+// cash: 手持ち資金, property: 用地+建物の評価額, total: 資産合計
+function playerTotals(pi) {
+  const p = Game.players[pi];
+  let property = 0;
+  for (let i = 0; i < 36; i++) {
+    if (Game.ownership[i] === pi) {
+      property += propertyInfo(i).price;
+      property += Game.buildings[i] * propertyInfo(i).house;
+    }
+  }
+  return { cash: p.cash, property, total: p.cash + property };
+}
+
+// ---- 資産比較グラフ ----
+const CMP_METRICS = [
+  { key: 'cash', label: '手持ち資金', icon: '💴' },
+  { key: 'property', label: '用地価値', icon: '🏠' },
+  { key: 'total', label: '資産合計', icon: '💰' },
+];
+
+function renderCompare() {
+  const chart = $('#compare-chart');
+  if (!chart) return;
+  chart.innerHTML = '';
+
+  const totals = [playerTotals(0), playerTotals(1)];
+
+  CMP_METRICS.forEach(m => {
+    const max = Math.max(totals[0][m.key], totals[1][m.key], 1);
+    const block = el('div', 'cmp-metric');
+    block.innerHTML = `
+      <div class="cmp-metric-label">${m.icon} ${m.label}</div>
+      ${[0, 1].map(pi => {
+        const pct = (totals[pi][m.key] / max) * 100;
+        return `<div class="cmp-line">
+          <span class="cmp-icon">${pi === 0 ? '👤' : '🤖'}</span>
+          <div class="cmp-track"><div class="cmp-bar p${pi}" style="width:${pct}%"></div></div>
+          <span class="cmp-amount">¥${fmt(totals[pi][m.key])}</span>
+        </div>`;
+      }).join('')}`;
+    chart.appendChild(block);
+  });
+}
+
 // ---- サイドバネル描画 ----
 function renderPanels() {
   for (let pi = 0; pi < 2; pi++) {
@@ -146,14 +191,7 @@ function renderPanels() {
     panel.appendChild(header);
 
     // 資産合計
-    let totalAssets = p.cash;
-    for (let i = 0; i < 36; i++) {
-      if (Game.ownership[i] === pi) {
-        totalAssets += propertyInfo(i).price;
-        totalAssets += Game.buildings[i] * propertyInfo(i).house;
-      }
-    }
-    const assets = el('div', 'panel-assets', `資産合計: ¥${fmt(totalAssets)}`);
+    const assets = el('div', 'panel-assets', `資産合計: ¥${fmt(playerTotals(pi).total)}`);
     panel.appendChild(assets);
 
     // 所有用地(グループ別)
@@ -257,6 +295,7 @@ function updateControls() {
 
 function renderAll() {
   buildBoard();
+  renderCompare();
   renderPanels();
   renderLog();
   updateControls();
@@ -434,17 +473,7 @@ function showGameOver() {
   const winnerName = Game.players[winner].name;
   const youWin = winner === 0;
 
-  let assets = 0;
-  Game.players.forEach((p, pi) => {
-    let total = p.cash;
-    for (let i = 0; i < 36; i++) {
-      if (Game.ownership[i] === pi) {
-        total += propertyInfo(i).price;
-        total += Game.buildings[i] * propertyInfo(i).house;
-      }
-    }
-    assets = total;
-  });
+  const assets = playerTotals(winner).total;
 
   showModal({
     title: youWin ? '🎉 あなたの勝ち!' : '💀 機械の勝ち...',

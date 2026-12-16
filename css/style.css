@@ -273,7 +273,73 @@ main {
   flex-direction: column;
   gap: 10px;
   min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+/* ---------- 資産比較グラフ ---------- */
+#compare-panel {
+  flex-shrink: 0;
+  background: linear-gradient(160deg, var(--card), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  border-top: 3px solid var(--gold);
+}
+#compare-panel h3 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.cmp-metric {
+  margin-bottom: 8px;
+}
+.cmp-metric:last-child { margin-bottom: 0; }
+.cmp-metric-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin-bottom: 3px;
+}
+
+.cmp-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.cmp-icon { font-size: 12px; }
+.cmp-track {
+  flex: 1;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   overflow: hidden;
+}
+.cmp-bar {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cmp-bar.p0 {
+  background: linear-gradient(90deg, var(--p0-dark), var(--p0));
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+.cmp-bar.p1 {
+  background: linear-gradient(90deg, var(--p1-dark), var(--p1));
+  box-shadow: 0 0 8px rgba(251, 113, 133, 0.4);
+}
+.cmp-amount {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  min-width: 64px;
+  text-align: right;
 }
 
 .player-panel {
@@ -564,5 +630,6 @@ main {
     flex-direction: row;
     overflow-x: auto;
   }
+  #compare-panel { min-width: 260px; }
   .player-panel { min-width: 260px; max-height: 30vh; }
 }
