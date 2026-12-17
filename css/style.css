@@ -94,6 +94,9 @@ main {
   align-items: center;
   justify-content: center;
   min-height: 0;
+  min-width: 0;
+  /* 盤面が利用可能な空間(幅・高さの小さい方)に必ず収まるようにする */
+  container-type: size;
 }
 
 #board {
@@ -101,7 +104,8 @@ main {
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(10, 1fr);
   gap: 4px;
-  width: min(100%, 78vh);
+  /* 利用可能な幅と高さの小さい方に合わせてサイズを決定(はみ出し防止) */
+  width: min(100cqw, 100cqh);
   aspect-ratio: 1;
   padding: 8px;
   background: linear-gradient(135deg, #101827, #0d1420);
@@ -621,15 +625,50 @@ main {
 
 /* ---------- レスポンシブ ---------- */
 @media (max-width: 900px) {
+  /* ヘッダー/フッターをコンパクトに: 盤面により多くの高さを確保するため */
+  #topbar { gap: 8px; padding: 6px 10px; }
+  .brand .logo { font-size: 22px; }
+  .brand h1 { font-size: 16px; letter-spacing: 1px; }
+  .brand .subtitle { display: none; }
+  #turn-indicator { font-size: 11px; white-space: nowrap; }
+  .topbar-btns .btn {
+    padding: 6px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
   main {
     grid-template-columns: 1fr;
+    /* 1fr 行を決定的高さに保ち、盤面がその高さに必ず収まるようにする。
+       auto 行だと盤面が行からはみ出してサイドバーと重なっていた */
     grid-template-rows: 1fr auto;
-    overflow-y: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #board-wrap {
+    /* 行の高さが確定するため、cqh が正しく解決される */
+    min-height: 0;
   }
   #sidebar {
     flex-direction: row;
     overflow-x: auto;
+    flex-shrink: 0;
   }
-  #compare-panel { min-width: 260px; }
-  .player-panel { min-width: 260px; max-height: 30vh; }
+  #compare-panel { min-width: 240px; flex-shrink: 0; }
+  .player-panel {
+    min-width: 240px;
+    flex-shrink: 0;
+    /* サイドバー行が高くなりすぎて盤面が潰れないよう上限を設ける */
+    max-height: 32vh;
+  }
+
+  #controls { gap: 8px; padding: 8px 10px; }
+  .die { width: 36px; height: 36px; font-size: 28px; }
+  #action-buttons { flex-wrap: nowrap; }
+  #action-buttons .btn {
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  #status-text { display: none; }
 }
